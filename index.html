@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#21808D">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>BiometricAttend Pro - Real Biometric Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Device Status Bar -->
+    <div class="device-status-bar" id="deviceStatusBar">
+        <div class="device-indicator">
+            <span class="device-icon" id="deviceIcon">📱</span>
+            <span class="device-text" id="deviceText">Devices Online: 2/2</span>
+        </div>
+        <div class="sms-schedule-info">
+            <span>Next SMS Check: <span id="nextSMSCheck">09:30 AM</span></span>
+        </div>
+    </div>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button class="hamburger-btn" id="hamburgerBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <h1 class="header-title">BiometricAttend Pro</h1>
+        <div class="header-status">
+            <span class="device-count" id="deviceCount">2</span>
+            <span class="status-dot online" id="statusDot"></span>
+        </div>
+    </header>
+
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>BiometricAttend Pro</h2>
+            <button class="close-sidebar" id="closeSidebar">×</button>
+        </div>
+        <div class="device-status">
+            <div class="status-item">
+                <span class="status-label">Devices Online:</span>
+                <span class="status-value online" id="devicesOnline">2/2</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">SMS Scheduled:</span>
+                <span class="status-value pending" id="smsScheduled">2</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">School Start:</span>
+                <span class="status-value" id="schoolStartTime">08:30 AM</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-section="dashboard">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+            <a href="#" class="nav-link" data-section="device-config">
+                <span class="nav-icon">🔧</span>
+                Device Config
+            </a>
+            <a href="#" class="nav-link" data-section="attendance">
+                <span class="nav-icon">👆</span>
+                Live Attendance
+            </a>
+            <a href="#" class="nav-link" data-section="sms-scheduler">
+                <span class="nav-icon">⏰</span>
+                SMS Scheduler
+            </a>
+            <a href="#" class="nav-link" data-section="students">
+                <span class="nav-icon">🎓</span>
+                Students
+            </a>
+            <a href="#" class="nav-link" data-section="attendance-reports">
+                <span class="nav-icon">📋</span>
+                Reports
+            </a>
+            <a href="#" class="nav-link" data-section="sms-history">
+                <span class="nav-icon">📱</span>
+                SMS History
+            </a>
+            <a href="#" class="nav-link" data-section="settings">
+                <span class="nav-icon">⚙️</span>
+                Settings
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Dashboard Section -->
+        <section class="content-section active" id="dashboard">
+            <div class="section-header">
+                <h2>Attendance Dashboard</h2>
+                <p>Real-time biometric attendance with smart SMS notifications</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-content">
+                        <h3 id="totalStudents">3</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 id="presentToday">1</h3>
+                        <p>Present Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-content">
+                        <h3 id="lateToday">1</h3>
+                        <p>Late Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-content">
+                        <h3 id="absentToday">1</h3>
+                        <p>Absent Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📱</div>
+                    <div class="stat-content">
+                        <h3 id="smsScheduledCount">2</h3>
+                        <p>SMS Scheduled</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔧</div>
+                    <div class="stat-content">
+                        <h3 id="devicesActive">2</h3>
+                        <p>Devices Active</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Device Status</h3>
+                    <div id="deviceStatusList" class="device-list">
+                        <!-- Device status will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>SMS Schedule (1 Hour Delay)</h3>
+                    <div class="sms-schedule-info">
+                        <p><strong>School Start:</strong> 08:30 AM</p>
+                        <p><strong>SMS Check Time:</strong> 09:30 AM</p>
+                        <p><strong>Next Check:</strong> <span id="timeUntilSMS">45 minutes</span></p>
+                    </div>
+                    <div id="scheduledSMSList" class="sms-list">
+                        <!-- Scheduled SMS will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="today-attendance-card card">
+                <h3>Today's Attendance Summary</h3>
+                <div id="todayAttendanceList" class="attendance-summary">
+                    <!-- Today's attendance will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Device Configuration Section -->
+        <section class="content-section" id="device-config">
+            <div class="section-header">
+                <h2>Biometric Device Configuration</h2>
+                <p>Configure and manage biometric scanners</p>
+            </div>
+
+            <div class="device-config-grid">
+                <div class="card">
+                    <h3>Add New Device</h3>
+                    <form class="device-form" id="deviceForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="deviceName">Device Name *</label>
+                                <input type="text" class="form-control" id="deviceName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="deviceType">Device Type *</label>
+                                <select class="form-control" id="deviceType" required>
+                                    <option value="">Select Device Type</option>
+                                    <option value="CAMS_Fingerprint">CAMS Fingerprint Scanner</option>
+                                    <option value="ZKTeco_F18">ZKTeco F18</option>
+                                    <option value="ESSL_eTimeTrack">ESSL eTimeTrack</option>
+                                    <option value="Mantra_MFS100">Mantra MFS100</option>
+                                    <option value="SecuGen_Hamster">SecuGen Hamster Pro</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="deviceIP">IP Address *</label>
+                                <input type="text" class="form-control" id="deviceIP" placeholder="192.168.1.100" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="devicePort">Port *</label>
+                                <input type="number" class="form-control" id="devicePort" value="4370" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="deviceLocation">Location *</label>
+                                <input type="text" class="form-control" id="deviceLocation" placeholder="Main Gate" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="deviceApiKey">API Key</label>
+                                <input type="password" class="form-control" id="deviceApiKey" placeholder="Device API Key">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary">Add Device</button>
+                            <button type="button" class="btn btn--secondary" id="testConnection">Test Connection</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Connected Devices</h3>
+                    <div id="connectedDevicesList" class="devices-list">
+                        <!-- Connected devices will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Attendance Section -->
+        <section class="content-section" id="attendance">
+            <div class="section-header">
+                <h2>Live Attendance Monitor</h2>
+                <p>Real-time biometric attendance processing</p>
+            </div>
+
+            <div class="attendance-monitor">
+                <div class="scanner-status-grid">
+                    <div class="scanner-card active" data-device="DEV001">
+                        <div class="scanner-header">
+                            <h4>Main Entrance Scanner</h4>
+                            <span class="status status--success">Online</span>
+                        </div>
+                        <div class="scanner-visual">
+                            <div class="fingerprint-icon">👆</div>
+                            <p class="scanner-message">Ready for scan</p>
+                        </div>
+                        <div class="scanner-info">
+                            <p>IP: 192.168.1.100 | Port: 4370</p>
+                            <p>Last Heartbeat: <span class="heartbeat-time">13:15:00</span></p>
+                        </div>
+                    </div>
+
+                    <div class="scanner-card active" data-device="DEV002">
+                        <div class="scanner-header">
+                            <h4>Secondary Gate Scanner</h4>
+                            <span class="status status--success">Online</span>
+                        </div>
+                        <div class="scanner-visual">
+                            <div class="fingerprint-icon">👆</div>
+                            <p class="scanner-message">Ready for scan</p>
+                        </div>
+                        <div class="scanner-info">
+                            <p>IP: 192.168.1.101 | Port: 4370</p>
+                            <p>Last Heartbeat: <span class="heartbeat-time">13:14:30</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="live-feed-card card">
+                    <h3>Live Attendance Feed</h3>
+                    <div id="liveAttendanceFeed" class="live-feed">
+                        <!-- Live attendance feed will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SMS Scheduler Section -->
+        <section class="content-section" id="sms-scheduler">
+            <div class="section-header">
+                <h2>SMS Scheduler (1 Hour Delay)</h2>
+                <p>Smart SMS notifications for absent and late students only</p>
+            </div>
+
+            <div class="sms-scheduler-grid">
+                <div class="card">
+                    <h3>Schedule Configuration</h3>
+                    <div class="schedule-config">
+                        <div class="config-item">
+                            <span class="config-label">School Start Time:</span>
+                            <strong>08:30 AM</strong>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">Grace Period:</span>
+                            <strong>15 minutes</strong>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">SMS Delay:</span>
+                            <strong>1 hour</strong>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">SMS Check Time:</span>
+                            <strong>09:30 AM</strong>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">Send SMS For:</span>
+                            <strong>Absent & Late ONLY</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Pending SMS (<span id="pendingSMSCount">2</span>)</h3>
+                    <div id="pendingSMSList" class="sms-pending-list">
+                        <!-- Pending SMS will be populated here -->
+                    </div>
+                    <div class="sms-actions">
+                        <button class="btn btn--primary" id="processPendingSMS">Process SMS Now</button>
+                        <button class="btn btn--secondary" id="refreshSchedule">Refresh Schedule</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>SMS Templates</h3>
+                <div class="template-grid">
+                    <div class="template-item">
+                        <label class="form-label">Late Arrival Template</label>
+                        <textarea class="form-control" id="lateTemplate" rows="3" readonly>Dear Parent, Your child {name} ({class}) arrived LATE at {time} today ({date}). Please ensure punctuality. -Modern High School</textarea>
+                    </div>
+                    <div class="template-item">
+                        <label class="form-label">Absent Template</label>
+                        <textarea class="form-control" id="absentTemplate" rows="3" readonly>Dear Parent, Your child {name} ({class}) is marked ABSENT today ({date}). Please contact school if this is an error. -Modern High School</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Section -->
+        <section class="content-section" id="students">
+            <div class="section-header">
+                <h2>Student Management</h2>
+                <p>Manage student records and biometric enrollment</p>
+            </div>
+
+            <div class="students-grid">
+                <div class="card">
+                    <h3>Add New Student</h3>
+                    <form class="student-form" id="studentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="studentName">Student Name *</label>
+                                <input type="text" class="form-control" id="studentName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="studentClass">Class *</label>
+                                <select class="form-control" id="studentClass" required>
+                                    <option value="">Select Class</option>
+                                    <option value="Grade 8-A">Grade 8-A</option>
+                                    <option value="Grade 9-A">Grade 9-A</option>
+                                    <option value="Grade 9-B">Grade 9-B</option>
+                                    <option value="Grade 10-A">Grade 10-A</option>
+                                    <option value="Grade 11-A">Grade 11-A</option>
+                                    <option value="Grade 12-A">Grade 12-A</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="parentPhone">Parent Phone *</label>
+                                <input type="tel" class="form-control" id="parentPhone" placeholder="+91-9876543210" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="parentEmail">Parent Email</label>
+                                <input type="email" class="form-control" id="parentEmail" placeholder="parent@example.com">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary">Add Student</button>
+                            <button type="button" class="btn btn--secondary" id="enrollBiometric">Enroll Biometric</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Student List</h3>
+                    <div id="studentsList" class="students-list">
+                        <!-- Students list will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attendance Reports Section -->
+        <section class="content-section" id="attendance-reports">
+            <div class="section-header">
+                <h2>Attendance Reports</h2>
+                <p>Comprehensive attendance analytics and reports</p>
+            </div>
+
+            <div class="reports-filters card">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label class="form-label">Date Range</label>
+                        <input type="date" class="form-control" id="dateFrom">
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">To</label>
+                        <input type="date" class="form-control" id="dateTo">
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Class</label>
+                        <select class="form-control" id="classFilter">
+                            <option value="">All Classes</option>
+                            <option value="Grade 8-A">Grade 8-A</option>
+                            <option value="Grade 9-A">Grade 9-A</option>
+                            <option value="Grade 9-B">Grade 9-B</option>
+                            <option value="Grade 10-A">Grade 10-A</option>
+                            <option value="Grade 11-A">Grade 11-A</option>
+                            <option value="Grade 12-A">Grade 12-A</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">&nbsp;</label>
+                        <button class="btn btn--primary" id="generateReport">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reports-table-container">
+                <table class="reports-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Class</th>
+                            <th>Date</th>
+                            <th>Punch Time</th>
+                            <th>Status</th>
+                            <th>Device</th>
+                            <th>SMS Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTableBody">
+                        <!-- Reports will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SMS History Section -->
+        <section class="content-section" id="sms-history">
+            <div class="section-header">
+                <h2>SMS History</h2>
+                <p>Track SMS notifications and delivery status</p>
+            </div>
+
+            <div class="sms-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📱</div>
+                    <div class="stat-content">
+                        <h3 id="totalSMSSent">1</h3>
+                        <p>Total SMS Sent</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 id="smsDelivered">1</h3>
+                        <p>Delivered</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <h3 id="smsPending">2</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-content">
+                        <h3 id="smsFailed">0</h3>
+                        <p>Failed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>SMS History</h3>
+                <div id="smsHistoryList" class="sms-history-list">
+                    <!-- SMS history will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="content-section" id="settings">
+            <div class="section-header">
+                <h2>System Settings</h2>
+                <p>Configure attendance system and SMS settings</p>
+            </div>
+
+            <form class="settings-form" id="settingsForm">
+                <div class="settings-card">
+                    <h3>School Configuration</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="schoolNameSetting">School Name</label>
+                            <input type="text" class="form-control" id="schoolNameSetting" value="Modern High School">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="academicYear">Academic Year</label>
+                            <input type="text" class="form-control" id="academicYear" value="2024-25">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Attendance Settings</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="schoolStartTimeSetting">School Start Time</label>
+                            <input type="time" class="form-control" id="schoolStartTimeSetting" value="08:30">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="gracePeriod">Grace Period (minutes)</label>
+                            <input type="number" class="form-control" id="gracePeriod" value="15">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="attendanceWindow">Attendance Window (minutes)</label>
+                            <input type="number" class="form-control" id="attendanceWindow" value="120">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="schoolEndTimeSetting">School End Time</label>
+                            <input type="time" class="form-control" id="schoolEndTimeSetting" value="15:30">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>SMS Configuration</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="smsDelayHours">SMS Delay (hours)</label>
+                            <input type="number" class="form-control" id="smsDelayHours" value="1" readonly>
+                            <small class="form-text">SMS will be sent 1 hour after school start time</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="smsOnlyAbsentLate" checked disabled>
+                                <span class="checkbox-custom"></span>
+                                Send SMS only for absent and late students
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="smsProvider">SMS Provider</label>
+                            <select class="form-control" id="smsProvider">
+                                <option value="twilio">Twilio</option>
+                                <option value="textlocal">TextLocal</option>
+                                <option value="msg91">MSG91</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="smsApiKey">API Key</label>
+                            <input type="password" class="form-control" id="smsApiKey" placeholder="Enter SMS API Key">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary">Save Settings</button>
+                    <button type="button" class="btn btn--secondary" id="resetSettings">Reset to Default</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="#" class="bottom-nav-item active" data-section="dashboard">
+            <span class="bottom-nav-icon">📊</span>
+            <span class="bottom-nav-label">Dashboard</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-section="attendance">
+            <span class="bottom-nav-icon">👆</span>
+            <span class="bottom-nav-label">Live</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-section="sms-scheduler">
+            <span class="bottom-nav-icon">⏰</span>
+            <span class="bottom-nav-label">SMS</span>
+        </a>
+        <a href="#" class="bottom-nav-item" data-section="settings">
+            <span class="bottom-nav-icon">⚙️</span>
+            <span class="bottom-nav-label">Settings</span>
+        </a>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p id="loadingMessage">Connecting to biometric devices...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast" id="toast">
+        <div class="toast-icon" id="toastIcon">ℹ️</div>
+        <span class="toast-message" id="toastMessage"></span>
+        <button class="toast-close" id="toastClose">×</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
